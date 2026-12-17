@@ -21,10 +21,21 @@ AUTHOR:
 #############################################################################
 
 import itertools
+from functools import lru_cache
 from sage.all import DiGraph
 
 from .free_algebra import MyFreeAlgebra
 from .nc_polynomial import NCPolynomial
+
+############################################################################
+@lru_cache(maxsize=32)
+def _my_free_algebra(F):
+    """
+    The MyFreeAlgebra that is used to convert the elements of the free algebra F.
+    It is constructed only once for each free algebra and not for every
+    polynomial whose signature is computed.
+    """
+    return MyFreeAlgebra(F.base_ring(),F.gens())
 
 ############################################################################
 #  Quiver
@@ -94,8 +105,7 @@ class Quiver:
 ############################################################################
     def signature(self,f):
         if not isinstance(f,NCPolynomial):
-            F = f.parent()
-            A = MyFreeAlgebra(F.base_ring(),F.gens())
+            A = _my_free_algebra(f.parent())
             f = A(f)
               
         if f.is_zero():
@@ -109,8 +119,7 @@ class Quiver:
 ############################################################################
     def is_uniformly_compatible(self,f):
         if not isinstance(f,NCPolynomial):
-            F = f.parent()
-            A = MyFreeAlgebra(F.base_ring(),F.gens())
+            A = _my_free_algebra(f.parent())
             f = A(f)
     
         if not self.is_compatible(f): return False

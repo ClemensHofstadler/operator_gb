@@ -1,0 +1,3 @@
+[submodule "includes/galoissat"]
+	path = includes/galoissat
+	url = https://github.com/ClemensHofstadler/galoissat.git

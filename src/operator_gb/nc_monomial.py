@@ -163,7 +163,7 @@ class NCMonomial:
             sage: n.lrmul(a,b) == m
             True
             sage: a,b = m / m
-            sage (a,b) == ('','')
+            sage: (a,b) == ('','')
             True
                
         """

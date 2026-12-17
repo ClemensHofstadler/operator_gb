@@ -1,4 +1,4 @@
-# Builds the prebuilt Binder image (SageMath + operator_gb + CaDiCaL) and pushes
+# Builds the prebuilt Binder image (SageMath + operator_gb + CaDiCaL + galoissat) and pushes
 # it to GHCR, so that mybinder.org only has to build the thin layer in
 # binder/Dockerfile.
 #
@@ -33,6 +33,9 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+        with:
+          # galoissat is a git submodule in includes/
+          submodules: recursive
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

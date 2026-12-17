@@ -1,7 +1,7 @@
 # Dockerfile for binder
 # Reference: https://mybinder.readthedocs.io/en/latest/tutorials/dockerfile.html
 #
-# The heavy lifting (SageMath + operator_gb + CaDiCaL) happens in
+# The heavy lifting (SageMath + operator_gb + CaDiCaL + galoissat) happens in
 # binder/base.Dockerfile, which CI builds and pushes to GHCR. This file only
 # adds the notebook and the Binder-specific user setup, so a launch is quick.
 #

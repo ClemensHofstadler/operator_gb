@@ -81,14 +81,8 @@ class Ambiguity:
         - `1` if ``other`` divides ``self`` and `L = R = 1`
         
         - `2` if if ``other`` divides ``self`` and `LR \neq 1`, i.e, ``other``
-        properly divides ``self`` 
-        
-        TESTS::
-        
-            sage: a = Ambiguity()
-        
-        
-        """  
+        properly divides ``self``
+        """
         
         sAj, sCj = self.__Aj, self.__Cj
         oAj, oCj = other.__Aj, other.__Cj

@@ -1,7 +1,5 @@
 from __future__ import absolute_import
 
-#from sage.all import *
-
 from sage.matrix.matrix_rational_sparse import Matrix_rational_sparse
 
 from .rational_linear_algebra import *
